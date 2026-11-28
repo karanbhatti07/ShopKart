@@ -134,14 +134,7 @@ const Admin = () => {
 
   // UPDATE Product function
   const updateProduct = async (id) => {
-    if (
-      !name ||
-      !description ||
-      !price ||
-      !category ||
-      !stock ||
-      !brand
-    ) {
+    if (!name || !description || !price || !category || !stock || !brand) {
       alert("All fields are required !");
       return;
     } else {
@@ -945,12 +938,14 @@ const Admin = () => {
                                     <img
                                       // src={product.image}
                                       src={
-  product.image?.includes("/uploads/")
-    ? `https://shopkart-yygw.onrender.com${product.image.substring(
-        product.image.indexOf("/uploads/")
-      )}`
-    : product.image
-}
+                                        product.image?.includes("/uploads/")
+                                          ? `https://shopkart-yygw.onrender.com${product.image.substring(
+                                              product.image.indexOf(
+                                                "/uploads/",
+                                              ),
+                                            )}`
+                                          : product.image
+                                      }
                                       alt={product.name}
                                       className="w-full h-full object-cover"
                                     />

@@ -128,12 +128,21 @@ const Cart = () => {
               </div>  */}
               {/* Image */}
               <div className="w-36 h-36 rounded-xl overflow-hidden bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
-                <img
-                  src={item.product.image}
-                  alt={item.product.name}
-                  className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
-                 onClick={() => navigate(`/products/${item.product._id}`)}
-                />
+              <img
+ src={
+  item.product.image?.includes("/uploads/")
+    ? `https://shopkart-yygw.onrender.com${item.product.image.substring(
+        item.product.image.indexOf("/uploads/")
+      )}`
+    : item.product.image?.replace(
+        "http://localhost:5001",
+        "https://shopkart-yygw.onrender.com"
+      )
+}
+  alt={item.product.name}
+  className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
+  onClick={() => navigate(`/products/${item.product._id}`)}
+/>
               </div>
 
               {/* Product Info */}
