@@ -18,9 +18,8 @@ const Cart = () => {
   const cartItems = useSelector((state) => state.cart.items);
   const [cartdata, setCartdata] = useState({});
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-    
   // const [checkItems, setCheckItems] = useState([]);
   // const totalAmount = cartItems
   //   .filter((item) => checkItems.includes(item.product._id))
@@ -28,27 +27,26 @@ const Cart = () => {
   //     return total + item.price * item.quantity;
   //   }, 0);
 
-    const updateCart = async(item)=>{
-        console.log("Sending:", {
-    productId: item.product._id,
-    quantity: item.quantity + 1
-  });
-      await API.put("/cart/updateCart",{
-        productId : item.product._id,
-        quantity  : item.quantity + 1
-      })
-    }
-
+  const updateCart = async (item) => {
+    console.log("Sending:", {
+      productId: item.product._id,
+      quantity: item.quantity + 1,
+    });
+    await API.put("/cart/updateCart", {
+      productId: item.product._id,
+      quantity: item.quantity + 1,
+    });
+  };
 
   useEffect(() => {
     API.get("/cart/get")
       .then((Response) => {
-         console.log("CART RESPONSE:", Response.data);
-         console.log("CART ITEMS:", Response.data.cart.items);
+        console.log("CART RESPONSE:", Response.data);
+        console.log("CART ITEMS:", Response.data.cart.items);
 
-          Response.data.cart.items.forEach((item, index) => {
-      console.log(`ITEM ${index}:`, item);
-    });
+        Response.data.cart.items.forEach((item, index) => {
+          console.log(`ITEM ${index}:`, item);
+        });
         setCartdata(Response.data.cart);
         dispatch(setCart(Response.data.cart.items));
       })
@@ -81,7 +79,7 @@ const Cart = () => {
       console.log("API response:", response.data);
 
       dispatch(removeItem(productId));
-      toast.success("Item removed from Cart")
+      toast.success("Item removed from Cart");
 
       console.log("Redux removed");
     } catch (error) {
@@ -99,13 +97,14 @@ const Cart = () => {
         </h1>
 
         {cartItems.map((item) => {
-            if (!item.product) return null;
+          console.log("IMAGE URL:", item.product?.image);
+          if (!item.product) return null;
           return (
             <div
               key={item.product._id}
               className="bg-white p-5 mb-5 rounded-xl flex items-center gap-6 shadow-sm hover:shadow-md transition-shadow duration-200 border border-gray-200"
             >
-               {/* <div>
+              {/* <div>
                 <input
                     type="checkbox"
                     checked={checkItems.includes(item.product._id)}
@@ -128,21 +127,21 @@ const Cart = () => {
               </div>  */}
               {/* Image */}
               <div className="w-36 h-36 rounded-xl overflow-hidden bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
-              <img
- src={
-  item.product.image?.includes("/uploads/")
-    ? `https://shopkart-yygw.onrender.com${item.product.image.substring(
-        item.product.image.indexOf("/uploads/")
-      )}`
-    : item.product.image?.replace(
-        "http://localhost:5001",
-        "https://shopkart-yygw.onrender.com"
-      )
-}
-  alt={item.product.name}
-  className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
-  onClick={() => navigate(`/products/${item.product._id}`)}
-/>
+                <img
+                  src={
+                    item.product.image?.includes("/uploads/")
+                      ? `https://shopkart-yygw.onrender.com${item.product.image.substring(
+                          item.product.image.indexOf("/uploads/"),
+                        )}`
+                      : item.product.image?.replace(
+                          "http://localhost:5001",
+                          "https://shopkart-yygw.onrender.com",
+                        )
+                  }
+                  alt={item.product.name}
+                  className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
+                  onClick={() => navigate(`/products/${item.product._id}`)}
+                />
               </div>
 
               {/* Product Info */}
@@ -175,8 +174,8 @@ const Cart = () => {
                   <button
                     className="px-5 py-2 cursor-pointer bg-white text-gray-700 font-bold text-xl hover:bg-gray-200 transition-colors duration-200"
                     onClick={() => {
-                      dispatch(increasequantity(item.product._id))
-                      updateCart(item)
+                      dispatch(increasequantity(item.product._id));
+                      updateCart(item);
                     }}
                   >
                     +

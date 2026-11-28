@@ -106,7 +106,17 @@ const OrderDetails = () => {
                       {/* Image */}
                       <div className="w-32 h-32 bg-gray-50 border border-gray-200 rounded-xl flex items-center justify-center shrink-0">
                         <img
-                          src={item.image}
+                          // src={item.image}
+                          src={
+    item.image?.includes("/uploads/")
+      ? `https://shopkart-yygw.onrender.com${item.image.substring(
+          item.image.indexOf("/uploads/")
+        )}`
+      : item.image?.replace(
+          "http://localhost:5001",
+          "https://shopkart-yygw.onrender.com"
+        )
+  }
                           alt={item.name}
                           className="w-full h-full object-contain rounded-xl"
                         />
