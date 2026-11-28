@@ -321,6 +321,8 @@ const ProductDetails = () => {
     API.get(`/products/getSingleProduct/${id}`)
       .then((response) => {
         setProduct1(response.data);
+        console.log("Product Details Data:", response.data);
+console.log("Image URL:", response.data.image);
       })
       .catch((error) => {
         console.log(error);
@@ -383,7 +385,16 @@ const ProductDetails = () => {
             <div>
               <div className="group flex h-112.5 items-center justify-center overflow-hidden bg-gray-50 sm:h-137.5">
                 <img
-                  src={product1.image}
+                  // src={product1.image}
+              src={
+  product1.image?.includes("localhost:5001")
+    ? `https://shopkart-yygw.onrender.com${product1.image.substring(
+        product1.image.indexOf("/uploads")
+      )}`
+    : product1.image?.startsWith("/uploads")
+      ? `https://shopkart-yygw.onrender.com${product1.image}`
+      : product1.image
+}
                   alt={product1.name}
                   className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
                 />

@@ -943,7 +943,14 @@ const Admin = () => {
                                 <td className="p-4">
                                   <div className="w-16 h-16 bg-gray-100 rounded-xl overflow-hidden border border-gray-200">
                                     <img
-                                      src={product.image}
+                                      // src={product.image}
+                                      src={
+  product.image?.includes("/uploads/")
+    ? `https://shopkart-yygw.onrender.com${product.image.substring(
+        product.image.indexOf("/uploads/")
+      )}`
+    : product.image
+}
                                       alt={product.name}
                                       className="w-full h-full object-cover"
                                     />
