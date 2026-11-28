@@ -3,10 +3,9 @@ import Product from "../models/Product_model.js";
 
 export const createproduct = async (req, res) => {
   try {
-    const { name, description, price, category, segment, stock, brand } = req.body;
-   const image = req.file
-  ? `http://localhost:5001/${req.file.path.replace(/\\/g, "/")}`
-  : "";
+    const { name, description, price, category, segment, stock, brand } =
+      req.body;
+    const image = req.file ? `/uploads/${req.file.filename}` : "";
     console.log("FILE:", req.file);
 
     const productdetails = await Product.create({
@@ -21,7 +20,7 @@ export const createproduct = async (req, res) => {
     });
     res.status(200).json({
       message: "Product created",
-      productdetails
+      productdetails,
     });
   } catch (error) {
     console.log(error);
@@ -43,7 +42,7 @@ export const getproduct = async (req, res) => {
 
 export const getSingleProduct = async (req, res) => {
   try {
-     console.log("PARAM ID:", req.params.id);
+    console.log("PARAM ID:", req.params.id);
     const singleProduct = await Product.findById(req.params.id);
     res.status(200).json(singleProduct);
   } catch (error) {
@@ -92,19 +91,17 @@ export const deleteproduct = async (req, res) => {
 };
 
 // Active and Inactive Status check
-export const Statustoggle = async(req,res)=>{
-  try{
-    const {productId} = req.body
-    const product =await Product.findById(productId)
-    product.isActive = !product.isActive
-    await product.save()
+export const Statustoggle = async (req, res) => {
+  try {
+    const { productId } = req.body;
+    const product = await Product.findById(productId);
+    product.isActive = !product.isActive;
+    await product.save();
     res.status(200).json({
-      message : "Status changed",
-      product
-    })
-  }
-  catch(error){
+      message: "Status changed",
+      product,
+    });
+  } catch (error) {
     console.log(error);
-    
   }
-}
+};
